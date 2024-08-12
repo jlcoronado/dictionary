@@ -9,9 +9,6 @@ import { map } from 'rxjs/operators';
 @Injectable()
 export default class ResponseFormatInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler) {
-    const request = context.switchToHttp().getRequest();
-    const { url } = request;
-
     return next.handle().pipe(
       map((data) => {
         if (data instanceof Error) {
