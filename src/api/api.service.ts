@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DictionaryEntity } from './dictionary.entity';
-import { ILike, Repository } from 'typeorm';
+import { ILike, Like, Repository } from 'typeorm';
 import { CreateWordDefinitionDto } from './api.dto';
 import { ICreateWordDefinitionResponse, IGetWordDefinitionResponse } from './api.types';
 
@@ -24,14 +24,15 @@ export class ApiService {
         if(word.length < 4) {
             throw new BadRequestException('Minimum 4 letter word is required');
         }
-        const wordsAndDefinitions = await this.dictionaryRepository.find({where: {word: ILike(`%${word}%`)}});
-        /**
-         * If we required the words start with the given word
-         * comment line no 21 and uncomment line 25, 26, 27
-         */
-        // const wordsAndDefinitions = await this.dictionaryRepository.find({
-        //     where: { word: ILike(`${word}%`) }
-        //   });
+        // const wordsAndDefinitions = await this.dictionaryRepository.find({where: {word: Like(`%${word}%`)}});
+        const wordsAndDefinitions = await this.dictionaryRepository.createQueryBuilder('dictionary')
+        .select('dictionary.*')
+        .addSelect('similarity(dictionary.word, :word)', 'sml')
+        .where('similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.3 })
+        .orderBy('sml', 'DESC')
+        .setParameters({ word })
+        .getRawMany();
+        
         if(!wordsAndDefinitions.length) {
             throw new NotFoundException(`Word : ${word} not found in the dictionary`);
         }

@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({name:'dictionary'})
 export class DictionaryEntity {
@@ -6,6 +6,7 @@ export class DictionaryEntity {
     @PrimaryGeneratedColumn()
     id: number;
 
+    @Index('word_idx',{unique: false}) 
     @Column({name: 'word', type:'text'})
     word: string;
 

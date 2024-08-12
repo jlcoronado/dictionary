@@ -21,7 +21,7 @@ export class ApiController {
         description: 'Minimum 4 letter word is required' 
     })
     @ApiNotFoundResponse({
-        description: 'The given word doesn\'t exist in the dictionary' 
+        description: 'The given word not found in the dictionary' 
     })
     async getWordDefinition(@Param('word') word: string): Promise<IGetWordDefinitionResponse[]> {
         return this.apiService.getWordDefiniton(word);

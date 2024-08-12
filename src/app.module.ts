@@ -18,7 +18,7 @@ import AppController from './app.controller';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
-        type: 'mysql',
+        type: 'postgres',
         host: configService.get<string>('db_host'),
         port: configService.get<number>('db_port'),
         username: configService.get<string>('db_username'),
