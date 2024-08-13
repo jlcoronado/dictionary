@@ -4,7 +4,7 @@ import { CreateWordDefinitionDto } from './api.dto';
 import { GetWordDefinitionResponse, ICreateWordDefinitionResponse, IGetWordDefinitionResponse } from './api.types';
 import { ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiSecurity } from '@nestjs/swagger';
 import { AllowUnauthorizedRequest } from 'src/misc';
-
+@ApiSecurity('x-api-key')
 @Controller()
 export class ApiController {
 
@@ -12,7 +12,8 @@ export class ApiController {
         private readonly apiService: ApiService,
     ) {}
 
-    @AllowUnauthorizedRequest()
+    //uncomment if you want to expose this api publically
+    // @AllowUnauthorizedRequest() 
     @Get('/words/:word')
     @ApiOkResponse({
         type: GetWordDefinitionResponse,
