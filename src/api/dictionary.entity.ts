@@ -1,6 +1,6 @@
 import { Column, Entity, Index, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity({name:'dictionary'})
+@Entity({schema: 'dictionary', name:'dictionary'})
 export class DictionaryEntity {
 
     @PrimaryGeneratedColumn()
