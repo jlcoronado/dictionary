@@ -12,9 +12,13 @@ export interface IGetWordDefinitionResponse {
 
 export class GetWordDefinitionResponse implements IGetWordDefinitionResponse{
 
-    @ApiProperty()
+    @ApiProperty({example: 'abandonismo'})
     word: string;
 
-    @ApiProperty({isArray: true})
+    @ApiProperty({isArray: true, example: [
+        " 1. Gral. Actitud del que propende a dejarse quitar aquello que le pertenece. No entiendo ese abandonismo, siempre le quitan todo.",
+        " 2. Gral. Condición que se caracteriza por renunciar, sin lucha, a opiniones, servicios o bienes. ",
+        " 3. Int. púb. Política anticolonial o antimilitar tendiente a abandonar regiones conquistadas o que se encuentran en conflagración."
+    ]})
     definitions: string[];
 }

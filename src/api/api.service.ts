@@ -28,7 +28,7 @@ export class ApiService {
         const wordsAndDefinitions = await this.dictionaryRepository.createQueryBuilder('dictionary')
         .select('dictionary.*')
         .addSelect('similarity(dictionary.word, :word)', 'sml')
-        .where('similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.3 })
+        .where('similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.35 })
         .orderBy('sml', 'DESC')
         .setParameters({ word })
         .getRawMany();

@@ -16,6 +16,7 @@ export class ApiController {
     @Get('/words/:word')
     @ApiOkResponse({
         type: GetWordDefinitionResponse,
+        isArray: true,
     })
     @ApiBadRequestResponse({
         description: 'Minimum 4 letter word is required' 
