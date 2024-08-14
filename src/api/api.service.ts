@@ -27,8 +27,8 @@ export class ApiService {
         // const wordsAndDefinitions = await this.dictionaryRepository.find({where: {word: Like(`%${word}%`)}});
         const wordsAndDefinitions = await this.dictionaryRepository.createQueryBuilder('dictionary')
         .select('dictionary.*')
-        .addSelect('similarity(dictionary.word, :word)', 'sml')
-        .where('similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.35 })
+        .addSelect('dictionary.similarity(dictionary.word, :word)', 'sml')
+        .where('dictionary.similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.35 })
         .orderBy('sml', 'DESC')
         .setParameters({ word })
         .getRawMany();
@@ -40,7 +40,8 @@ export class ApiService {
         wordsAndDefinitions.forEach((wad)=> {
             response.push({
                 word: wad.word,
-                definitions: this.parseDefinition(wad.definition)
+                headrick: wad.headrick,
+                rae: this.parseDefinition(wad.rae)
             });
         })
         return response;

@@ -1,6 +1,6 @@
 import { IsString } from "@nestjs/class-validator";
-import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { IsNotEmpty, IsOptional } from "class-validator";
 
 export class CreateWordDefinitionDto {
 
@@ -9,8 +9,13 @@ export class CreateWordDefinitionDto {
     @IsString()
     word!: string;
 
-    @ApiProperty()
-    @IsNotEmpty()
+    @ApiPropertyOptional()
+    @IsOptional()
     @IsString()
-    definition!: string;
+    headrick?: string;
+
+    @ApiPropertyOptional()
+    @IsOptional()
+    @IsString()
+    rae?: string;
 }

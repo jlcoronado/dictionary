@@ -10,7 +10,9 @@ export class DictionaryEntity {
     @Column({name: 'word', type:'text'})
     word: string;
 
-    @Column({name: 'definition', type: 'text'})
-    definition: string;
+    @Column({name: 'headrick', type: 'text', nullable: true})
+    headrick: string;
 
+    @Column({name: 'rae', type: 'text', nullable: true})
+    rae: string;
 }
