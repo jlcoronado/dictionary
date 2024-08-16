@@ -1,9 +1,9 @@
 import { BadRequestException, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DictionaryEntity } from './dictionary.entity';
-import { ILike, Like, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import { CreateWordDefinitionDto } from './api.dto';
-import { ICreateWordDefinitionResponse, IGetWordDefinitionResponse } from './api.types';
+import { IApiWordDefinitionResponse, ICreateWordDefinitionResponse, IGetWordDefinitionResponse } from './api.types';
 
 @Injectable()
 export class ApiService {
@@ -19,13 +19,13 @@ export class ApiService {
      * @param word string that should be searched in the dictionary
      * @returns all the words that include the given word
      */
-    async getWordDefiniton(word: string): Promise<IGetWordDefinitionResponse[]> {
+    async getWordDefiniton(word: string): Promise<IApiWordDefinitionResponse> {
         this.logger.log(`client requested to get definitions with the word: ${word}`);
         if(word.length < 4) {
             throw new BadRequestException('Minimum 4 letter word is required');
         }
         // const wordsAndDefinitions = await this.dictionaryRepository.find({where: {word: Like(`%${word}%`)}});
-        const wordsAndDefinitions = await this.dictionaryRepository.createQueryBuilder('dictionary')
+        const wordsAndDefinitions: DictionaryEntity[] = await this.dictionaryRepository.createQueryBuilder('dictionary')
         .select('dictionary.*')
         .addSelect('dictionary.similarity(dictionary.word, :word)', 'sml')
         .where('dictionary.similarity(dictionary.word, :word) > :threshold', { word, threshold: 0.35 })
@@ -40,11 +40,11 @@ export class ApiService {
         wordsAndDefinitions.forEach((wad)=> {
             response.push({
                 word: wad.word,
-                headrick: wad.headrick,
-                rae: this.parseDefinition(wad.rae)
+                headrick: wad.headrick ? this.parseDefinition(wad.headrick) : null,
+                rae: wad.rae ? this.parseDefinition(wad.rae): null,
             });
         })
-        return response;
+        return {wordsAndDefintions: response, count: response.length};
     }
 
     private parseDefinition(definition: string): string[] {
