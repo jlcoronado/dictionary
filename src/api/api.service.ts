@@ -40,22 +40,11 @@ export class ApiService {
         wordsAndDefinitions.forEach((wad)=> {
             response.push({
                 word: wad.word,
-                headrick: wad.headrick ? this.parseDefinition(wad.headrick) : null,
-                rae: wad.rae ? this.parseDefinition(wad.rae): null,
+                headrick: wad.headrick || null,
+                rae: wad.rae || null,
             });
         })
         return {wordsAndDefintions: response, count: response.length};
-    }
-
-    private parseDefinition(definition: string): string[] {
-        // Ensure the string is in valid JSON array format
-        const validJsonString = definition.replace(/'/g, '"');
-        try {
-            return JSON.parse(validJsonString);
-        } catch (error) {
-            console.error('Failed to parse definition string:', error);
-            return [definition]; // Return the original string in an array if parsing fails
-        }
     }
 
     /**

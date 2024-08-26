@@ -5,8 +5,8 @@ export interface ICreateWordDefinitionResponse {
 }
 export interface IGetWordDefinitionResponse {
     word: string
-    headrick: string[]
-    rae: string[]
+    headrick: string
+    rae: string
 }
 
 export interface IApiWordDefinitionResponse {
@@ -22,8 +22,8 @@ class WordAndDefinition {
     @ApiProperty({ type: String, nullable: true, description: 'Headrick definition, if any', example: null })
     headrick: string | null;
   
-    @ApiProperty({ type: [String], description: 'Definitions from RAE', example: ["Proc.; Perú Situación que se produce cuando el actor..."] })
-    rae: string[];
+    @ApiProperty({ type: String, description: 'Definition from RAE', example: "<div><h1>abandono</h1></div><div> <span>1</span>..." })
+    rae: string;
   }
   
   class WordsAndDefinitionsData {
