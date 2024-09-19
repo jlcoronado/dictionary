@@ -20,8 +20,8 @@ async function bootstrap() {
     }),
   );
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('Dictionary Service')
-    .setDescription('Service for managing dictionary')
+    .setTitle('Headrick Api Service')
+    .setDescription('Service for managing headrick apis')
     .setVersion('1.0')
     .addApiKey(
       {
